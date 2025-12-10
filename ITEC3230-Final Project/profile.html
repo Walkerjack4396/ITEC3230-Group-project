@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile</title>
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+  </head>
+
+  <body class="bg-gray-100">
+    <div class="min-h-screen flex">
+      <!-- Sidebar -->
+      <aside class="w-64 bg-white border-r flex flex-col">
+        <!-- Logo -->
+        <div class="px-6 py-4 border-b flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-red-500 flex items-center justify-center text-white font-bold"
+          >
+            T
+          </div>
+          <div>
+            <p class="text-sm font-semibold">Tomato Book</p>
+            <p class="text-xs text-gray-400">Task Manager</p>
+          </div>
+        </div>
+
+        <!-- Menu -->
+        <!--inactive: text-gray-500 hover:bg-gray-100 -->
+        <!--active: bg-red-50 text-red-500 font-medium-->
+        <nav class="flex-1 px-4 py-6 text-sm space-y-2">
+          <a
+            href="tasks.html"
+            class="flex items-center gap-3 px-4 py-2 rounded-xl text-gray-500 hover:bg-gray-100"
+          >
+            <span><i class="bi bi-grid text-xl"></i> </span> Tasks
+          </a>
+
+          <a
+            href="calendar.html"
+            class="flex items-center gap-3 px-4 py-2 rounded-xl text-gray-500 hover:bg-gray-100"
+          >
+            <span><i class="bi bi-calendar-event text-xl"></i> </span>
+            Calendar
+          </a>
+
+          <a
+            href="profile.html"
+            class="flex items-center gap-3 px-4 py-2 rounded-xl bg-red-50 text-red-500 font-medium"
+          >
+            <span><i class="bi bi-person text-xl"></i> </span> Profile
+          </a>
+        </nav>
+
+        <!-- User -->
+        <div class="px-6 py-4 border-t flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 bg-red-500 rounded-full flex items-center justify-center text-white"
+            >
+              J
+            </div>
+
+            <div>
+              <!--user name-->
+              <p class="text-sm font-medium">jack</p>
+              <!--user email-->
+              <p class="text-xs text-gray-400">ds@ds</p>
+            </div>
+          </div>
+          <button
+            class="text-xs border px-3 py-1 rounded-lg text-gray-500 hover:bg-gray-50"
+          >
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="flex-1 bg-gray-100">
+        <!-- Content -->
+        <div class="px-8 py-8">
+          <div class="max-w-4xl mx-auto">
+            <!-- Page title -->
+            <div class="mb-8">
+              <h1 class="text-2xl font-semibold">Profile</h1>
+              <p class="text-sm text-gray-400">Manage your account settings</p>
+            </div>
+
+            <!-- Profile Settings card -->
+            <section class="bg-white rounded-2xl border px-8 py-6 mb-6">
+              <h2 class="text-sm font-semibold text-gray-700 mb-1">
+                Profile Settings
+              </h2>
+              <p class="text-xs text-gray-400 mb-6">
+                Manage your account information
+              </p>
+
+              <div class="flex flex-col md:flex-row md:items-center gap-6 mb-6">
+                <!-- Avatar -->
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-xl font-semibold"
+                  >
+                    J
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium">jack</p>
+                    <p class="text-xs text-gray-400">ds@ds</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form  -->
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1"
+                    >Full Name</label
+                  >
+                  <!--User name-->
+                  <input
+                    type="text"
+                    value="jack"
+                    disabled
+                    class="w-full text-sm bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 text-gray-500 cursor-not-allowed"
+                  />
+                </div>
+                <!--User email-->
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Email</label>
+                  <input
+                    type="email"
+                    value="ds@ds"
+                    disabled
+                    class="w-full text-sm bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 text-gray-500 cursor-not-allowed"
+                  />
+                </div>
+              </div>
+              <!--Edit function-->
+              <div class="mt-6">
+                <a
+                  href="edit-profile.html"
+                  class="inline-block px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg text-sm"
+                >
+                  Edit Profile
+                </a>
+              </div>
+            </section>
+
+            <!-- Statistics card -->
+            <section class="bg-white rounded-2xl border px-8 py-6 mb-6">
+              <h2 class="text-sm font-semibold text-gray-700 mb-1">
+                Statistics
+              </h2>
+              <p class="text-xs text-gray-400">Your task management overview</p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                <div class="rounded-2xl bg-gray-50 px-5 py-4 text-center">
+                  <p class="text-xs text-gray-400 mb-1">Total Tasks</p>
+                  <!--Reponsive Object-->
+                  <p class="total_task text-2xl font-semibold">1</p>
+                </div>
+                <div class="rounded-2xl bg-red-50 px-5 py-4 text-center">
+                  <p class="text-xs text-gray-400 mb-1">Active Tasks</p>
+                  <!--Reponsive Object-->
+                  <p class="active_task text-2xl font-semibold text-red-500">
+                    1
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-green-50 px-5 py-4 text-center">
+                  <p class="text-xs text-gray-400 mb-1">Completed</p>
+                  <!--Reponsive Object-->
+                  <p class="completed_task font-semibold text-green-500">0</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Account Information -->
+            <section
+              class="bg-white border rounded-2xl px-8 py-6 text-sm text-gray-700"
+            >
+              <h2 class="text-sm font-semibold mb-4">Account Information</h2>
+
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <!--Don't have this yet-->
+                  <span class="text-xs text-gray-500">Member Since</span>
+                  <span class="text-xs text-gray-700">2025/10/27</span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-gray-500">User ID</span>
+                  <!--User ID-->
+                  <span class="text-xs text-gray-700">user_1761596928777</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

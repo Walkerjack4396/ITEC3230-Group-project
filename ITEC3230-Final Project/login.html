@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-red-200">
+    <div class="flex min-h-screen items-center justify-center px-4">
+      <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
+        <!--icon-->
+        <div class="flex justify-center">
+          <img
+            class="w-36 h-24 mx-auto mb-2"
+            src="assets/tomato.png"
+            alt="hello"
+          />
+        </div>
+        <!-- Title -->
+        <h2 class="mb-4 text-center text-xl font-semibold text-gray-800">
+          Welcome to Tomato-Book
+        </h2>
+        <h2 class="mb-6 text-center text-md text-gray-400">
+          Sign in to manage your tasks efficiently
+        </h2>
+
+        <!-- Form -->
+        <form class="space-y-5">
+          <!-- Email -->
+          <div>
+            <label class="mb-1 block font-medium text-gray-700">Email</label>
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="w-full rounded-xl border border-gray-300 px-4 py-2 text-gray-500 focus:ring-2 focus:ring-red-300 focus:outline-none"
+            />
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label class="mb-1 block font-medium text-gray-700">Password</label>
+            <input
+              type="password"
+              placeholder="Enter your password"
+              class="w-full rounded-xl border border-gray-300 px-4 py-2 text-gray-500 focus:ring-2 focus:ring-red-300 focus:outline-none"
+            />
+          </div>
+
+          <!-- Button -->
+          <a
+            href="tasks.html"
+            class="block w-full rounded-xl bg-red-500 py-2 text-center font-semibold text-white transition duration-200 hover:bg-red-600"
+          >
+            Sign in
+          </a>
+
+          <div>
+            <p class="text-center">
+              Don't have an account?<span
+                class="text-red-500 transition hover:text-red-800"
+                ><a href="register.html">Create one</a></span
+              >
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

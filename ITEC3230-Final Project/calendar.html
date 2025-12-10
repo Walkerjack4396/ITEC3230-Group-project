@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+  </head>
+
+  <body class="bg-gray-50">
+    <div class="min-h-screen flex">
+      <aside class="w-64 bg-white border-r flex flex-col">
+        <div class="px-6 py-4 border-b flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-red-500 flex items-center justify-center text-white font-bold"
+          >
+            T
+          </div>
+          <div>
+            <p class="text-sm font-semibold">Tomato Book</p>
+            <p class="text-xs text-gray-400">Task Manager</p>
+          </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 text-sm space-y-2">
+          <a
+            href="tasks.html"
+            class="flex items-center gap-3 px-4 py-2 rounded-xl text-gray-500 hover:bg-gray-100"
+          >
+            <span><i class="bi bi-grid text-xl"></i> </span> Tasks
+          </a>
+
+          <a
+            href="calendar.html"
+            class="flex items-center gap-3 px-4 py-2 rounded-xl bg-red-50 text-red-500 font-medium"
+          >
+            <span><i class="bi bi-calendar-event text-xl"></i> </span>
+            Calendar
+          </a>
+
+          <a
+            href="profile.html"
+            class="flex items-center gap-3 px-4 py-2 rounded-xl text-gray-500 hover:bg-gray-100"
+          >
+            <span><i class="bi bi-person text-xl"></i> </span> Profile
+          </a>
+        </nav>
+
+        <div class="px-6 py-4 border-t flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 bg-red-500 rounded-full flex items-center justify-center text-white"
+            >
+              J
+            </div>
+            <div>
+              <p class="text-sm font-medium">jack</p>
+              <p class="text-xs text-gray-400">ds@ds</p>
+            </div>
+          </div>
+          <button
+            class="text-xs border px-3 py-1 rounded-lg text-gray-500 hover:bg-gray-50"
+          >
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <main class="flex-1">
+        <div class="p-8">
+          <h2 class="text-2xl font-semibold mb-6">Calendar</h2>
+          <div
+            id="calendar"
+            class="bg-white rounded-2xl border p-6 shadow-sm"
+          ></div>
+
+          <div
+            class="flex items-center justify-center gap-6 mt-4 text-xs text-gray-500"
+          >
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              <span>High Priority</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+              <span>Medium Priority</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span>Low Priority</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div
+      id="editModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30"
+    >
+      <div class="bg-white rounded-2xl w-full max-w-md p-6 shadow-lg">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold">Edit Task</h3>
+          <button
+            type="button"
+            id="btnCloseEdit"
+            class="text-gray-400 hover:text-gray-600"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs text-gray-500 block mb-1">Title</label>
+            <input
+              type="text"
+              id="editTitle"
+              class="w-full border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-red-300 focus:outline-none"
+              placeholder="Task title"
+            />
+          </div>
+
+          <div>
+            <label class="text-xs text-gray-500 block mb-1">Description</label>
+            <textarea
+              id="editDescription"
+              rows="3"
+              class="w-full border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-red-300 focus:outline-none"
+              placeholder="Short description..."
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-1">
+              <label class="text-xs text-gray-500 block mb-1">Priority</label>
+              <select
+                id="editPriority"
+                class="appearance-none border border-gray-200 rounded-xl px-4 py-2 text-sm bg-gray-50 focus:ring-2 focus:ring-red-300 focus:outline-none"
+              >
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+              </select>
+
+              <label class="text-xs text-gray-500 block mb-1 mt-3"
+                >Category</label
+              >
+              <select
+                id="editCategory"
+                class="appearance-none border border-gray-200 rounded-xl px-4 py-2 text-sm bg-gray-50 focus:ring-2 focus:ring-red-300 focus:outline-none"
+              >
+                <option>Personal</option>
+                <option>Work</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-xs text-gray-500 block mb-1">Due Date</label>
+              <input
+                type="date"
+                id="editDate"
+                class="w-full border rounded-xl px-3 py-2 text-sm bg-gray-50 focus:ring-2 focus:ring-red-300 focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 mt-6">
+          <button
+            type="button"
+            id="btnCancelEdit"
+            class="px-3 py-1.5 text-sm rounded-xl border text-gray-600 hover:bg-gray-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            id="btnSaveEdit"
+            class="px-4 py-1.5 text-sm rounded-xl bg-red-500 text-white hover:bg-red-600"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const calendarEl = document.getElementById("calendar");
+        const editModal = document.getElementById("editModal");
+        const btnCloseEdit = document.getElementById("btnCloseEdit");
+        const btnCancelEdit = document.getElementById("btnCancelEdit");
+        const btnSaveEdit = document.getElementById("btnSaveEdit");
+        const editTitle = document.getElementById("editTitle");
+        const editDescription = document.getElementById("editDescription");
+        const editPriority = document.getElementById("editPriority");
+        const editCategory = document.getElementById("editCategory");
+        const editDate = document.getElementById("editDate");
+        let currentEvent = null;
+
+        function openEditModal() {
+          editModal.classList.remove("hidden");
+          editModal.classList.add("flex");
+        }
+
+        function closeEditModal() {
+          editModal.classList.add("hidden");
+          editModal.classList.remove("flex");
+          currentEvent = null;
+          editTitle.value = "";
+          editDescription.value = "";
+          editPriority.value = "High";
+          editCategory.value = "Personal";
+          editDate.value = "";
+        }
+
+        function formatDateInput(date) {
+          if (!date) return "";
+          const year = date.getFullYear();
+          const month = String(date.getMonth() + 1).padStart(2, "0");
+          const day = String(date.getDate()).padStart(2, "0");
+          return year + "-" + month + "-" + day;
+        }
+
+        function getColorForPriority(priority) {
+          if (priority === "High") return "#ef4444";
+          if (priority === "Medium") return "#facc15";
+          return "#3b82f6";
+        }
+
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: "dayGridMonth",
+          height: "auto",
+          selectable: true,
+          dayMaxEvents: 2,
+          eventDisplay: "block",
+          headerToolbar: {
+            left: "",
+            center: "title",
+            right: "prev,today,next",
+          },
+          events: [
+            {
+              title: "Birthday Party 🎉",
+              start: "2025-10-26",
+              backgroundColor: "#ef4444",
+              borderColor: "#ef4444",
+              description: "Preparation",
+              priority: "High",
+              category: "Personal",
+            },
+            {
+              title: "Project Deadline",
+              start: "2025-10-10",
+              backgroundColor: "#facc15",
+              borderColor: "#facc15",
+              description: "Final report due",
+              priority: "Medium",
+              category: "Work",
+            },
+            {
+              title: "Gym",
+              start: "2025-10-05",
+              backgroundColor: "#3b82f6",
+              borderColor: "#3b82f6",
+              description: "Workout session",
+              priority: "Low",
+              category: "Personal",
+            },
+          ],
+          eventDidMount: function (info) {
+            const priority = info.event.extendedProps.priority;
+            if (priority) {
+              const color = getColorForPriority(priority);
+              info.event.setProp("backgroundColor", color);
+              info.event.setProp("borderColor", color);
+            }
+          },
+          eventClick: function (info) {
+            currentEvent = info.event;
+            editTitle.value = currentEvent.title || "";
+            editDescription.value =
+              currentEvent.extendedProps.description || "";
+            editPriority.value = currentEvent.extendedProps.priority || "High";
+            editCategory.value =
+              currentEvent.extendedProps.category || "Personal";
+            editDate.value = formatDateInput(currentEvent.start);
+            openEditModal();
+          },
+        });
+
+        btnCloseEdit.addEventListener("click", function () {
+          closeEditModal();
+        });
+
+        btnCancelEdit.addEventListener("click", function () {
+          closeEditModal();
+        });
+
+        btnSaveEdit.addEventListener("click", function () {
+          if (!currentEvent) return;
+          const newTitle = editTitle.value.trim();
+          const newDate = editDate.value;
+          const newDescription = editDescription.value.trim();
+          const newPriority = editPriority.value;
+          const newCategory = editCategory.value;
+
+          if (newTitle) {
+            currentEvent.setProp("title", newTitle);
+          }
+          if (newDate) {
+            currentEvent.setStart(newDate);
+          }
+
+          currentEvent.setExtendedProp("description", newDescription);
+          currentEvent.setExtendedProp("priority", newPriority);
+          currentEvent.setExtendedProp("category", newCategory);
+
+          const newColor = getColorForPriority(newPriority);
+          currentEvent.setProp("backgroundColor", newColor);
+          currentEvent.setProp("borderColor", newColor);
+
+          closeEditModal();
+        });
+
+        calendar.render();
+      });
+    </script>
+  </body>
+</html>

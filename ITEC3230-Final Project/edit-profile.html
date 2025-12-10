@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+  </head>
+
+  <body class="bg-gray-100">
+    <div class="min-h-screen flex">
+      <aside class="w-64 bg-white border-r flex flex-col">
+        <div class="px-6 py-4 border-b flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-red-500 flex items-center justify-center text-white font-bold"
+          >
+            T
+          </div>
+          <div>
+            <p class="text-sm font-semibold">Tomato Book</p>
+            <p class="text-xs text-gray-400">Task Manager</p>
+          </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 text-sm space-y-2">
+          <a
+            href="tasks.html"
+            class="flex items-center gap-3 px-4 py-2 rounded-xl text-gray-500 hover:bg-gray-100"
+          >
+            <span><i class="bi bi-grid text-xl"></i></span> Tasks
+          </a>
+
+          <a
+            href="calendar.html"
+            class="flex items-center gap-3 px-4 py-2 rounded-xl text-gray-500 hover:bg-gray-100"
+          >
+            <span><i class="bi bi-calendar-event text-xl"></i></span>
+            Calendar
+          </a>
+
+          <a
+            href="profile.html"
+            class="flex items-center gap-3 px-4 py-2 rounded-xl bg-red-50 text-red-500 font-medium"
+          >
+            <span><i class="bi bi-person text-xl"></i></span> Profile
+          </a>
+        </nav>
+
+        <div class="px-6 py-4 border-t flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 bg-red-500 rounded-full flex items-center justify-center text-white"
+            >
+              J
+            </div>
+            <div>
+              <p class="text-sm font-medium">jack</p>
+              <p class="text-xs text-gray-400">ds@ds</p>
+            </div>
+          </div>
+          <button
+            class="text-xs border px-3 py-1 rounded-lg text-gray-500 hover:bg-gray-50"
+          >
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <main class="flex-1 bg-gray-100">
+        <div class="px-8 py-8">
+          <div class="max-w-3xl mx-auto">
+            <div class="mb-8 flex items-center justify-between">
+              <div>
+                <h1 class="text-2xl font-semibold">Edit Profile</h1>
+                <p class="text-sm text-gray-400">
+                  Update your account information
+                </p>
+              </div>
+              <a
+                href="profile.html"
+                class="text-xs text-gray-500 hover:text-gray-700 flex items-center gap-1"
+              >
+                <i class="bi bi-arrow-left"></i>
+                Back to Profile
+              </a>
+            </div>
+
+            <section class="bg-white rounded-2xl border px-8 py-6 mb-6">
+              <div class="flex flex-col md:flex-row md:items-center gap-6 mb-6">
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-xl font-semibold"
+                  >
+                    J
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium">jack</p>
+                    <p class="text-xs text-gray-400">ds@ds</p>
+                  </div>
+                </div>
+              </div>
+
+              <form id="editProfileForm" class="space-y-4">
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1"
+                    >Full Name</label
+                  >
+                  <input
+                    type="text"
+                    id="fullNameInput"
+                    value="jack"
+                    class="w-full text-sm bg-white border border-gray-200 rounded-lg px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-red-300"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Email</label>
+                  <input
+                    type="email"
+                    id="emailInput"
+                    value="ds@ds"
+                    class="w-full text-sm bg-white border border-gray-200 rounded-lg px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-red-300"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs text-gray-400 mb-1"
+                      >New Password</label
+                    >
+                    <input
+                      type="password"
+                      id="passwordInput"
+                      placeholder="Leave blank to keep current"
+                      class="w-full text-sm bg-white border border-gray-200 rounded-lg px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-red-300"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-gray-400 mb-1"
+                      >Confirm Password</label
+                    >
+                    <input
+                      type="password"
+                      id="confirmPasswordInput"
+                      placeholder="Re-enter new password"
+                      class="w-full text-sm bg-white border border-gray-200 rounded-lg px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-red-300"
+                    />
+                  </div>
+                </div>
+
+                <div class="pt-4 flex justify-end gap-3">
+                  <a
+                    href="profile.html"
+                    class="px-4 py-2 border border-gray-200 text-sm rounded-lg text-gray-600 hover:bg-gray-50"
+                  >
+                    Cancel
+                  </a>
+                  <button
+                    type="submit"
+                    class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg text-sm"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("editProfileForm");
+        const passwordInput = document.getElementById("passwordInput");
+        const confirmPasswordInput = document.getElementById(
+          "confirmPasswordInput"
+        );
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const pwd = passwordInput.value.trim();
+          const confirmPwd = confirmPasswordInput.value.trim();
+          if (pwd || confirmPwd) {
+            if (pwd !== confirmPwd) {
+              alert("Passwords do not match.");
+              return;
+            }
+          }
+          alert("Profile updated (frontend demo only).");
+          window.location.href = "profile.html";
+        });
+      });
+    </script>
+  </body>
+</html>
